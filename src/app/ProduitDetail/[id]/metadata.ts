@@ -13,7 +13,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
 
   if (!product) {
     return {
-      title: "Produit non trouvé | IHAM Baobab",
+      title: "Produit non trouvé | Ihambaobab",
       description: "Le produit que vous recherchez n'existe pas ou n'est plus disponible.",
       robots: "noindex, nofollow"
     };
@@ -32,11 +32,11 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
     'Afrique de l\'Ouest',
     'livraison',
     'Niger',
-    'IHAM Baobab'
+    'Ihambaobab'
   ].filter(Boolean).join(', ');
 
   // Titre SEO optimisé
-  const title = `${product.name} | ${category?.name || 'Produits'} | IHAM Baobab`;
+  const title = `${product.name} | ${category?.name || 'Produits'} | Ihambaobab`;
 
   // URL canonique
   const canonicalUrl = `${process.env.NEXT_PUBLIC_SITE_URL}/ProduitDetail/${id}`;
@@ -45,7 +45,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
     title,
     description: seoDescription,
     keywords,
-    authors: [{ name: 'IHAM Baobab' }],
+    authors: [{ name: 'Ihambaobab' }],
     category: category?.name,
     
     // Open Graph pour les réseaux sociaux
@@ -53,7 +53,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
       title,
       description: seoDescription,
       url: canonicalUrl,
-      siteName: 'IHAM Baobab',
+      siteName: 'Ihambaobab',
       type: 'website',
       images: product.image1 ? [
         {
@@ -79,7 +79,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
       'product:price:amount': String(product.prixPromo || product.prix),
       'product:price:currency': 'XOF',
       'product:availability': product.quantite && product.quantite > 0 ? 'in stock' : 'out of stock',
-      'product:brand': 'IHAM Baobab',
+      'product:brand': 'Ihambaobab',
     },
 
     // SEO technique

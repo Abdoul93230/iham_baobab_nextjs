@@ -108,7 +108,7 @@ export default async function ProduitDetailPage({ params }: ProduitDetailPagePro
             sku: serverData.product._id,
             brand: {
               "@type": "Brand",
-              name: "IHAM Baobab"
+              name: "Ihambaobab"
             },
             category: serverData.category?.name,
             offers: {
@@ -121,7 +121,7 @@ export default async function ProduitDetailPage({ params }: ProduitDetailPagePro
                 : "https://schema.org/OutOfStock",
               seller: {
                 "@type": "Organization",
-                name: "IHAM Baobab"
+                name: "Ihambaobab"
               }
             },
             aggregateRating: serverData.comments.length > 0 ? {

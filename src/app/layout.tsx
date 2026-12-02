@@ -9,17 +9,22 @@ import NavigationProgress from "@/components/NavigationProgress";
 import ReferralCapture from "@/components/ReferralCapture";
 import OpenInAppBanner from "@/components/OpenInAppBanner";
 
+const SITE_TITLE = "Ihambaobab : achat en ligne au Niger, paiement à la livraison";
+const SITE_DESCRIPTION =
+  "Électroménager, électronique, mode, beauté et maison chez des boutiques vérifiées. Payez par mobile money, carte ou à la livraison, et suivez votre colis jusqu'à votre porte.";
+
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL!),
-  title: process.env.NEXT_PUBLIC_SITE_NAME,
-  description: process.env.NEXT_PUBLIC_SITE_DESCRIPTION!,
+  // Titre et description de l'accueil sur Google (écrits ici : la variable d'environnement contenait une faute)
+  title: SITE_TITLE,
+  description: SITE_DESCRIPTION,
   keywords: ["marketplace", "e-commerce", "Niger", "Bénin", "Mobile Money", "achats en ligne"],
   authors: [{ name: `${process.env.NEXT_PUBLIC_SITE_NAME} Team` }],
   
   // Open Graph pour les réseaux sociaux
   openGraph: {
-    title: process.env.NEXT_PUBLIC_SITE_NAME,
-    description: process.env.NEXT_PUBLIC_SITE_DESCRIPTION!,
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
     url: "/", // URL relative, sera combinée avec metadataBase
     siteName: process.env.NEXT_PUBLIC_SITE_NAME,
     images: [
@@ -37,8 +42,8 @@ export const metadata: Metadata = {
   // Twitter Card
   twitter: {
     card: "summary_large_image",
-    title: process.env.NEXT_PUBLIC_SITE_NAME,
-    description: process.env.NEXT_PUBLIC_SITE_DESCRIPTION,
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
     images: ["/LogoText.png"],
   },
   
