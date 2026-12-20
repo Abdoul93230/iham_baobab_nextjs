@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { notFound } from "next/navigation";
 import { AlertTriangle, ShieldAlert, Ban, ArrowLeft } from "lucide-react";
 import BoutiqueMain from "@/components/boutiquePage/BoutiqueMain";
+import SellerInviteBanner from "@/components/boutiquePage/SellerInviteBanner";
 import HomeFooter from "@/components/home/HomeFooter";
 import HomeHeader from "@/components/home/HomeHeader";
 
@@ -170,6 +171,7 @@ export default async function BoutiquePage({ params }: PageProps) {
     return (
       <>
         <HomeHeader />
+        <SellerInviteBanner />
         <BoutiqueMain sellerId={result.data?._id} storeName={result.data.storeName} />
         <HomeFooter />
       </>
