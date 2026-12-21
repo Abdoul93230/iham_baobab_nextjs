@@ -45,9 +45,14 @@ export interface PublicGamificationConfig {
   modules: {
     DAILY_CHECKIN: { pointsPerDay: number; bonus7d: number; bonus30d: number } | null;
     REVIEW_POINTS: { textOnly: number; withPhoto: number } | null;
-    POINTS_PURCHASE: { ratePerThousand: number } | null;
+    POINTS_PURCHASE: { ratePerThousand: number; multiplierArbre?: number; multiplierGrandBaobab?: number } | null;
     FIRST_ORDER_BONUS: { points: number } | null;
-    REFERRAL: { pointsParrain: number; pointsFilleul: number; expiryDays: number } | null;
+    REFERRAL: {
+      pointsParrain: number;
+      pointsFilleul: number;
+      expiryDays: number;
+      tiers?: Array<{ minReferrals: number; maxReferrals: number | null; bonusPerReferral: number }>;
+    } | null;
   } | null;
   activeEvents: Array<{
     name: string;
