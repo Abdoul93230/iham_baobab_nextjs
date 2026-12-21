@@ -14,6 +14,8 @@ export interface GuestSession {
   phone: string;
   name: string;
   userId: string;
+  /** Le numéro appartient déjà à un vrai compte : la commande y est rattachée, on propose de se connecter */
+  accountExists?: boolean;
 }
 
 const expOf = (token: string): number => {
@@ -51,6 +53,7 @@ const fromApi = (d: any, fallback: { phone: string; name: string }): GuestSessio
   phone: d.user?.phoneNumber || fallback.phone,
   name: d.user?.name || fallback.name,
   userId: d.user?.id,
+  accountExists: !!d.accountExists,
 });
 
 /**

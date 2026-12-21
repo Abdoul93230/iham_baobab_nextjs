@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
-import { Check, Copy, Gift, Loader2, Lock, MapPin, Share2 } from "lucide-react";
+import { Check, Copy, Gift, Loader2, Lock, LogIn, MapPin, Share2 } from "lucide-react";
 import { useAppDispatch } from "@/redux/hooks";
 import { loginUser } from "@/redux/userSlice";
 import { claimGuestAccount, clearGuestSession, getGuestSession, shareTracking, trackingPath } from "@/lib/guestSession";
@@ -90,6 +90,17 @@ export default function GuestOrderSuccess({
           <p className="font-semibold text-green-800">Votre compte est créé 🎉</p>
           <p className="text-xs text-green-700 mt-1">Vos commandes et vos points sont dans votre compte.</p>
           <button onClick={() => router.push("/commandes")} className="mt-3 w-full py-2.5 rounded-xl bg-[#30A08B] text-white text-sm font-semibold">Voir mes commandes</button>
+        </div>
+      ) : session?.accountExists ? (
+        <div className="rounded-2xl bg-[#30A08B]/10 border border-[#30A08B]/30 p-4">
+          <p className="font-semibold text-gray-900 flex items-center gap-1.5"><Check size={16} className="text-[#30A08B]" /> Commande ajoutée à votre compte</p>
+          <p className="text-xs text-gray-600 mt-1">Ce numéro a déjà un compte Ihambaobab : cette commande et vos Baobab Points y sont enregistrés. Connectez-vous pour retrouver toutes vos commandes.</p>
+          <button
+            onClick={() => { clearGuestSession(); router.push("/auth/login?returnUrl=/commandes"); }}
+            className="mt-3 w-full py-2.5 rounded-xl bg-[#30A08B] text-white text-sm font-semibold flex items-center justify-center gap-2"
+          >
+            <LogIn size={15} /> Se connecter
+          </button>
         </div>
       ) : session?.verified ? (
         <div className="rounded-2xl bg-gradient-to-br from-[#30A08B]/10 to-[#B2905F]/10 border border-[#30A08B]/30 p-4">
