@@ -108,6 +108,15 @@ function EarnSection({ config }: { config: any }) {
   const expiry = config?.modules?.REFERRAL?.expiryDays ?? 30;
   const firstOrder = config?.modules?.FIRST_ORDER_BONUS?.points ?? 50;
   const redeemRate = config?.redemption?.pointsToFcfaRate ?? 20;
+  const maxPct = config?.redemption?.maxPercentPerOrder ?? 15;
+  const mArbre = config?.modules?.POINTS_PURCHASE?.multiplierArbre ?? 1.1;
+  const mGrand = config?.modules?.POINTS_PURCHASE?.multiplierGrandBaobab ?? 1.2;
+  const tiers: any[] = config?.modules?.REFERRAL?.tiers ?? [];
+  const tierLines = tiers
+    .filter((t) => t.bonusPerReferral > 0)
+    .map((t) => `• ${t.maxReferrals ? `${t.minReferrals}–${t.maxReferrals}` : `≥ ${t.minReferrals}`} filleuls → +${t.bonusPerReferral} BP/filleul supplémentaire`)
+    .join("\n");
+  const exPts = 100;
 
   const items = [
     {
@@ -115,14 +124,14 @@ function EarnSection({ config }: { config: any }) {
       icon: ShoppingBag,
       label: "Commande livrée",
       desc: `${rate} BP / 1 000 FCFA`,
-      detail: `Vous gagnez ${rate} Baobab Points pour chaque tranche de 1 000 FCFA dépensés. Les points sont crédités une fois la commande marquée "Livrée".\n\nMultiplicateurs de niveau :\n• Arbre → ×1.25 (${Math.round(rate * 1.25 * 10) / 10} BP/1 000 FCFA)\n• Grand Baobab → ×1.5 (${Math.round(rate * 1.5 * 10) / 10} BP/1 000 FCFA)`,
+      detail: `Vous gagnez ${rate} Baobab Points pour chaque tranche de 1 000 FCFA dépensés. Les points sont crédités une fois la commande marquée "Livrée".\n\nMultiplicateurs de niveau :\n• Arbre → ×${mArbre} (${Math.round(rate * mArbre * 10) / 10} BP/1 000 FCFA)\n• Grand Baobab → ×${mGrand} (${Math.round(rate * mGrand * 10) / 10} BP/1 000 FCFA)`,
     },
     {
       key: "checkin",
       icon: Zap,
       label: "Check-in quotidien",
       desc: `+${checkinPts} BP/jour`,
-      detail: `Ouvrez l'application chaque jour et cliquez "Pointer" pour gagner ${checkinPts} BP.\n\nBonusd de série :\n• 7 jours consécutifs → +${bonus7} BP bonus\n• 30 jours consécutifs → +${bonus30} BP bonus\n\nLa série est remise à zéro si vous manquez un jour.`,
+      detail: `Ouvrez l'application chaque jour et cliquez "Pointer" pour gagner ${checkinPts} BP.\n\nBonus de série :\n• 7 jours consécutifs → +${bonus7} BP bonus\n• 30 jours consécutifs → +${bonus30} BP bonus\n\nLa série est remise à zéro si vous manquez un jour.`,
     },
     {
       key: "review",
@@ -136,7 +145,7 @@ function EarnSection({ config }: { config: any }) {
       icon: Users,
       label: "Parrainage",
       desc: `${parrain} BP par filleul`,
-      detail: `Partagez votre code de parrainage. Quand votre filleul passe et reçoit sa 1ère commande, vous gagnez ${parrain} BP et lui ${filleul} BP.\n\nBonus parrain progressif :\n• 5–19 filleuls → +10 BP/filleul supplémentaire\n• ≥ 20 filleuls → +30 BP/filleul supplémentaire\n\nFenêtre de validation : ${expiry} jours après l'inscription du filleul.`,
+      detail: `Partagez votre code de parrainage. Quand votre filleul passe et reçoit sa 1ère commande, vous gagnez ${parrain} BP et lui ${filleul} BP.${tierLines ? `\n\nBonus parrain progressif :\n${tierLines}` : ""}\n\nFenêtre de validation : ${expiry} jours après l'inscription du filleul.`,
     },
     {
       key: "firstorder",
@@ -150,7 +159,7 @@ function EarnSection({ config }: { config: any }) {
       icon: TrendingUp,
       label: "Comment utiliser mes BP ?",
       desc: `1 BP = ${redeemRate} FCFA`,
-      detail: `À la commande, vous pouvez utiliser vos BP comme réduction :\n• 1 BP = ${redeemRate} FCFA de réduction\n• Plafond : ${config?.redemption?.maxPercentPerOrder ?? 30}% du montant de la commande\n\nExemple : 50 BP = ${50 * redeemRate} FCFA de réduction sur une commande de ${Math.round(50 * redeemRate / 0.3).toLocaleString("fr-FR")} FCFA minimum.`,
+      detail: `À la commande, vous pouvez utiliser vos BP comme réduction :\n• 1 BP = ${redeemRate} FCFA de réduction\n• Plafond : ${maxPct}% du montant de la commande\n\nExemple : ${exPts} BP = ${(exPts * redeemRate).toLocaleString("fr-FR")} FCFA de réduction, utilisables sur une commande d'au moins ${Math.round(exPts * redeemRate / (maxPct / 100)).toLocaleString("fr-FR")} FCFA.`,
     },
   ];
 
@@ -214,9 +223,13 @@ export default function WalletMain() {
     if (user?.id) {
       dispatch(fetchWallet(user.id));
       dispatch(fetchTransactions({ userId: user.id }));
-      dispatch(fetchPublicConfig());
     }
   }, [user?.id, dispatch]);
+
+  // Les montants affichés (même déconnecté) viennent des réglages du serveur
+  useEffect(() => {
+    dispatch(fetchPublicConfig());
+  }, [dispatch]);
 
   useEffect(() => {
     if (checkinResult) {
@@ -257,6 +270,14 @@ export default function WalletMain() {
     : 100;
 
   const rate = config?.redemption?.pointsToFcfaRate ?? 20;
+  const firstOrderPts = config?.modules?.FIRST_ORDER_BONUS?.points ?? 50;
+  const purchasePts = config?.modules?.POINTS_PURCHASE?.ratePerThousand ?? 2;
+  const checkinDay = config?.modules?.DAILY_CHECKIN?.pointsPerDay ?? 1;
+  const parrainPts = config?.modules?.REFERRAL?.pointsParrain ?? 40;
+  const reviewMin = config?.modules?.REVIEW_POINTS?.textOnly ?? 2;
+  const reviewMax = config?.modules?.REVIEW_POINTS?.withPhoto ?? 5;
+  const multArbre = config?.modules?.POINTS_PURCHASE?.multiplierArbre ?? 1.1;
+  const multGrand = config?.modules?.POINTS_PURCHASE?.multiplierGrandBaobab ?? 1.2;
   const todayCheckin = wallet?.lastCheckinDate
     ? new Date(wallet.lastCheckinDate).toDateString() === new Date().toDateString()
     : false;
@@ -293,7 +314,7 @@ export default function WalletMain() {
               </p>
               <div className="mt-3 inline-flex items-center gap-2 bg-white/20 rounded-full px-4 py-1.5">
                 <Sparkles size={14} className="text-yellow-300" />
-                <span className="text-white text-sm font-semibold">50 BP offerts à votre 1ère commande</span>
+                <span className="text-white text-sm font-semibold">{firstOrderPts} BP offerts à votre 1ère commande</span>
               </div>
             </div>
           </div>
@@ -323,7 +344,7 @@ export default function WalletMain() {
               </Link>
 
               <p className="text-center text-xs text-gray-400 mt-4">
-                Déjà <span className="font-semibold text-[#30A08B]">50 BP</span> vous attendent à l'inscription
+                <span className="font-semibold text-[#30A08B]">{firstOrderPts} BP</span> offerts à votre 1ère commande
               </p>
             </div>
           </div>
@@ -333,10 +354,10 @@ export default function WalletMain() {
             <h2 className="text-center text-base font-bold text-gray-700 mb-4">Comment gagner des BP ?</h2>
             <div className="grid grid-cols-2 gap-3">
               {[
-                { icon: ShoppingBag, color: "bg-green-50 text-green-600", label: "À chaque achat", desc: "2 BP / 1 000 FCFA" },
-                { icon: Zap,         color: "bg-teal-50 text-teal-600",   label: "Check-in quotidien", desc: "+1 BP par jour" },
-                { icon: Users,       color: "bg-indigo-50 text-indigo-600", label: "Parrainage", desc: "25 BP par ami" },
-                { icon: Star,        color: "bg-yellow-50 text-yellow-600", label: "Avis produit", desc: "2 à 5 BP" },
+                { icon: ShoppingBag, color: "bg-green-50 text-green-600", label: "À chaque achat", desc: `${purchasePts} BP / 1 000 FCFA` },
+                { icon: Zap,         color: "bg-teal-50 text-teal-600",   label: "Check-in quotidien", desc: `+${checkinDay} BP par jour` },
+                { icon: Users,       color: "bg-indigo-50 text-indigo-600", label: "Parrainage", desc: `${parrainPts} BP par ami` },
+                { icon: Star,        color: "bg-yellow-50 text-yellow-600", label: "Avis produit", desc: `${reviewMin} à ${reviewMax} BP` },
               ].map(({ icon: Icon, color, label, desc }) => (
                 <div key={label} className="bg-white border border-gray-100 rounded-2xl p-4 shadow-sm flex items-center gap-3">
                   <div className={`w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 ${color}`}>
@@ -357,8 +378,8 @@ export default function WalletMain() {
             <div className="space-y-3">
               {[
                 { icon: Leaf,     bg: "from-green-400 to-emerald-500", label: "Graine",       range: "0 – 499 BP",   bonus: "Taux normal" },
-                { icon: TreePine, bg: "from-teal-500 to-[#30A08B]",    label: "Arbre",        range: "500 – 2 499 BP", bonus: "×1.25 BP" },
-                { icon: Trees,    bg: "from-amber-400 to-yellow-500",  label: "Grand Baobab", range: "2 500 BP+",    bonus: "×1.5 BP" },
+                { icon: TreePine, bg: "from-teal-500 to-[#30A08B]",    label: "Arbre",        range: "500 – 2 499 BP", bonus: `×${multArbre} BP` },
+                { icon: Trees,    bg: "from-amber-400 to-yellow-500",  label: "Grand Baobab", range: "2 500 BP+",    bonus: `×${multGrand} BP` },
               ].map(({ icon: Icon, bg, label, range, bonus }) => (
                 <div key={label} className={`bg-gradient-to-r ${bg} rounded-2xl p-4 flex items-center gap-4 text-white shadow-md`}>
                   <div className="w-10 h-10 bg-white/20 rounded-xl flex items-center justify-center flex-shrink-0">
