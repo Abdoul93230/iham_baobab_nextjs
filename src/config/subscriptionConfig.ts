@@ -1,4 +1,5 @@
 /**
+ * Miroir de secoure/src/config/subscriptionConfig.js (prix, commissions, limites).
  * ╔══════════════════════════════════════════════════════════════╗
  * ║        SOURCE UNIQUE DE VÉRITÉ — PLANS ABONNEMENTS          ║
  * ║  Modifier ICI uniquement. Tout le backend et le frontend     ║
@@ -59,18 +60,18 @@ const SUBSCRIPTION_CONFIG = {
   PLANS: {
     Starter: {
       name: "Starter",
-      description: "Idéal pour débuter. 1 mois d'essai gratuit.",
+      description: "Idéal pour débuter : boutique visible sur la marketplace. 1 mois d'essai gratuit.",
       pricing: {
-        monthly: 2000,
-        annual: 21600,   // 2000 * 12 - 10%
+        monthly: 1000,
+        annual: 10800,   // 1000 * 12 - 10%
         trialMonths: 1,
         annualDiscount: 0.10,
       },
-      commission: 3.0,
-      productLimit: 20,
+      commission: 5.0,
+      productLimit: 30,
       features: {
         productManagement: {
-          maxProducts: 20,
+          maxProducts: 30,
           maxVariants: 3,
           maxCategories: 5,
           catalogImport: false,
@@ -99,9 +100,9 @@ const SUBSCRIPTION_CONFIG = {
       name: "Pro",
       description: "Pour les vendeurs réguliers avec plus de volume.",
       pricing: {
-        monthly: 5000,
-        annual: 54000,   // 5000 * 12 - 10%
-        trialMonths: 0,
+        monthly: 2500,
+        annual: 27000,   // 2500 * 12 - 10%
+        trialMonths: 1,
         annualDiscount: 0.10,
       },
       commission: 2.5,
@@ -137,9 +138,9 @@ const SUBSCRIPTION_CONFIG = {
       name: "Business",
       description: "Pour les vendeurs établis à fort volume.",
       pricing: {
-        monthly: 10000,
-        annual: 108000,   // 10000 * 12 - 10%
-        trialMonths: 0,
+        monthly: 5000,
+        annual: 54000,   // 5000 * 12 - 10%
+        trialMonths: 1,
         annualDiscount: 0.10,
       },
       commission: 2.0,
