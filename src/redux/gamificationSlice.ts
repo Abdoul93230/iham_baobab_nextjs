@@ -9,6 +9,8 @@ export interface Wallet {
   balance: number;
   totalEarned: number;
   totalSpent: number;
+  totalExpired?: number;
+  totalGagne?: number;
   balanceFcfa: number;
   level: "Graine" | "Arbre" | "Grand Baobab";
   checkinStreak: number;

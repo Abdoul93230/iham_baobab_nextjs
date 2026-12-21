@@ -264,7 +264,7 @@ export default function WalletMain() {
     ? Math.min(
         100,
         Math.round(
-          ((wallet?.totalEarned ?? 0 - currentBase) / (nextThreshold - currentBase)) * 100
+          (((wallet?.totalEarned ?? 0) - currentBase) / (nextThreshold - currentBase)) * 100
         )
       )
     : 100;
@@ -445,7 +445,7 @@ export default function WalletMain() {
               </div>
               {lvlCfg.next && (
                 <span className="text-white/70 text-xs">
-                  {wallet?.totalEarned ?? 0} / {nextThreshold} BP → {lvlCfg.next}
+                  Encore {Math.max(0, (nextThreshold ?? 0) - (wallet?.totalEarned ?? 0)).toLocaleString("fr-FR")} BP → {lvlCfg.next}
                 </span>
               )}
             </div>
@@ -461,7 +461,7 @@ export default function WalletMain() {
         {/* ── Quick stats ── */}
         <div className="grid grid-cols-3 gap-3 mb-6">
           {[
-            { label: "Gagnés", value: wallet?.totalEarned ?? 0, icon: TrendingUp, color: "text-green-600" },
+            { label: "Gagnés", value: wallet?.totalGagne ?? wallet?.totalEarned ?? 0, icon: TrendingUp, color: "text-green-600" },
             { label: "Utilisés", value: wallet?.totalSpent ?? 0, icon: ShoppingBag, color: "text-orange-500" },
             { label: "Série", value: `${wallet?.checkinStreak ?? 0}j`, icon: Zap, color: "text-teal-600" },
           ].map(({ label, value, icon: Icon, color }) => (
