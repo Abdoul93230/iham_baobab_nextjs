@@ -23,7 +23,7 @@ const currentToken = (): string | null => {
 };
 
 /** Routes ouvertes à la commande sans compte (jeton invité si aucun compte connecté) */
-const GUEST_ROUTES = /\/(createCommande|updateCommande|getCommandesById\/|getCommandeByReference\/|api\/orders\/[^/]+\/share)/;
+const GUEST_ROUTES = /\/(createCommande|updateCommande|getCommandesById\/|getCommandeByReference\/|api\/orders\/[^/]+\/share|api\/track\/)/;
 
 export function installAxiosAuth(): void {
   if (installed || typeof window === "undefined") return;
